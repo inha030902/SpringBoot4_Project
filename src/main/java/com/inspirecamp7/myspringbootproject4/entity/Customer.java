@@ -11,5 +11,6 @@ public class Customer {
     @Column(nullable = false, unique = true)
     private String customerId;
 
+    @Column(nullable = false)
     private String customerName;
 }
