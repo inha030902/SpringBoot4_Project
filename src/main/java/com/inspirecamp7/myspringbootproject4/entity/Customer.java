@@ -20,4 +20,6 @@ public class Customer {
     @Column(nullable = false, updatable = false)
     @CreationTimestamp
     LocalDateTime createdAt = LocalDateTime.now();
+
+    private String customerAddress;
 }
