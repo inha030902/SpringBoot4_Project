@@ -2,6 +2,8 @@ package com.inspirecamp7.myspringbootproject4.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "customers")
 public class Customer {
@@ -13,4 +15,7 @@ public class Customer {
 
     @Column(nullable = false)
     private String customerName;
+
+    @Column()
+    LocalDateTime createdAt = LocalDateTime.now();
 }
