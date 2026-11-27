@@ -26,5 +26,4 @@ public class Customer {
     @CreationTimestamp
     LocalDateTime createdAt = LocalDateTime.now();
 
-    //private String customerAddress;
 }

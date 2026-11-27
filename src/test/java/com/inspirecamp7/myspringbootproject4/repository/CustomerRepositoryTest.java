@@ -1,11 +1,11 @@
 package com.inspirecamp7.myspringbootproject4.repository;
 
 import com.inspirecamp7.myspringbootproject4.entity.Customer;
-import org.springframework.transaction.annotation.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -13,6 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+//@Transactional
 class CustomerRepositoryTest {
     @Autowired
     CustomerRepository customerRepository;
@@ -37,6 +38,13 @@ class CustomerRepositoryTest {
     }
 
     //Customer 수정
+    /*  Native Query
+         update customers set customer_name = '스프링A' where customer_id = 'A001';
+        Hibernate 가 생성한 Query ( DynamicUpdate 적용 전 )
+         update customers set customer_id=?,customer_name=? where id=?
+        Hibernate 가 생성한 Query ( DynamicUpdate 적용 후 )
+         update customers set customer_name=? where id=?
+     */
     @Test
     @Transactional
     @Rollback(value = false)
@@ -82,17 +90,16 @@ class CustomerRepositoryTest {
 
     @Test
     void testReadNotFoundException() {
-        //Optional orElseGet(Supplier<? extends X> supplier)
+        //Optional orElseThrow(Supplier<? extends X> supplier)
         // <X extends Throwable>
         //함수형인터페이스 Supplier 추상메서드 X get()
-
         Customer existCustomer = customerRepository.findByCustomerId("B001")
                 .orElseThrow(() -> new RuntimeException("Customer Not Found"));
         assertThat(existCustomer.getCustomerId()).isNotNull();
 
         Customer notExistCustomer = customerRepository.findByCustomerId("F001")
                 .orElseThrow(() -> new RuntimeException("Customer Not Found"));
-        assertThat(existCustomer.getCustomerId()).isNotNull();
+        assertThat(notExistCustomer.getCustomerId()).isNull();
     }
 
 }
