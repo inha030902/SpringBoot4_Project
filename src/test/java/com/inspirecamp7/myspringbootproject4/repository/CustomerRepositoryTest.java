@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.repository;
 
 import com.inspirecamp7.myspringbootproject4.entity.Customer;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,6 +18,7 @@ class CustomerRepositoryTest {
 
     //1.Customer 등록
     @Test
+    @Transactional
     void testInsert() {
         //Given-When-Then
         //Given (준비단계)
