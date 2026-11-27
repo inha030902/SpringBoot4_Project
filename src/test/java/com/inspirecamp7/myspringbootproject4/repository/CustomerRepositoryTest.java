@@ -1,7 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.repository;
 
 import com.inspirecamp7.myspringbootproject4.entity.Customer;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,7 +37,7 @@ class CustomerRepositoryTest {
     }
 
     //Customer 수정
-
+    @Test
 
     //2.Customer 조회 ( 값이 일치하는 Customer 존재하는 경우 )
     @Test
