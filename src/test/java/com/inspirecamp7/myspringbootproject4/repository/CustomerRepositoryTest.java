@@ -18,7 +18,7 @@ class CustomerRepositoryTest {
         //When (실행단계)
 
         //Then (검증단계)
-        
+
     }
 
 }
