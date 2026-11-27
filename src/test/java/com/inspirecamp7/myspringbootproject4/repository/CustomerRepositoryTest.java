@@ -39,11 +39,11 @@ class CustomerRepositoryTest {
     //Customer 수정
     @Test
     void testUpdate(){
-        Customer customer = customerRepository.findByCustomerId("A001")
+        Customer customer = customerRepository.findByCustomerId("B001")
                 .orElseGet(() -> new Customer());
-        customer.setCustomerName("SpringA");
+        customer.setCustomerName("SpringB");
         Customer updatedCustomer = customerRepository.save(customer);
-        assertThat(updatedCustomer.getCustomerName()).isEqualTo("SpringA");
+        assertThat(updatedCustomer.getCustomerName()).isEqualTo("SpringB");
     }
 
     //2.Customer 조회 ( 값이 일치하는 Customer 존재하는 경우 )
