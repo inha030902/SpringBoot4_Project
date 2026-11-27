@@ -71,7 +71,9 @@ class CustomerRepositoryTest {
                 .orElseThrow(() -> new RuntimeException("Customer Not Found"));
         assertThat(existCustomer.getCustomerId()).isNotNull();
 
-        
+        Customer notExistCustomer = customerRepository.findByCustomerId("F001")
+                .orElseThrow(() -> new RuntimeException("Customer Not Found"));
+        assertThat(existCustomer.getCustomerId()).isNotNull();
     }
 
 }
