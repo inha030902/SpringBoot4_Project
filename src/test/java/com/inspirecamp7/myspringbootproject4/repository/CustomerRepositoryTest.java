@@ -41,7 +41,7 @@ class CustomerRepositoryTest {
     @Transactional
     @Rollback(value = false)
     void testUpdate(){
-        Customer customer = customerRepository.findByCustomerId("ABC001")
+        Customer customer = customerRepository.findByCustomerId("AB001")
                 .orElseGet(() -> new Customer());
         customer.setCustomerName("SpringABC");
         //Customer updatedCustomer = customerRepository.save(customer);
