@@ -30,7 +30,7 @@ class CustomerRepositoryTest {
 
     }
 
-    //2.Customer 조회
+    //2.Customer 조회 ( 값이 일치하는 Customer 존재하는 경우 )
     @Test
     void testRead() {
         Optional<Customer> optionalCustomer = customerRepository.findByCustomerId("");
