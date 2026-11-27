@@ -19,14 +19,14 @@ class CustomerRepositoryTest {
         //Given-When-Then
         //Given (준비단계)
         Customer customer = new Customer();
-        customer.setCustomerId("B001");
-        customer.setCustomerName("스프링B");
+        customer.setCustomerId("C001");
+        customer.setCustomerName("스프링C");
         // When (실행단계)
         Customer addedCustomer = customerRepository.save(customer);
         //Then (검증단계)
         assertThat(addedCustomer).isNotNull();
-        assertThat(addedCustomer.getCustomerId()).isEqualTo("B001");
-        assertThat(addedCustomer.getCustomerName()).isEqualTo("스프링B");
+        assertThat(addedCustomer.getCustomerId()).isEqualTo("C001");
+        assertThat(addedCustomer.getCustomerName()).isEqualTo("스프링C");
 
     }
 
