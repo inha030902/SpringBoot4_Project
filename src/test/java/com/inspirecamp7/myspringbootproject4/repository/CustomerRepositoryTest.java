@@ -61,4 +61,15 @@ class CustomerRepositoryTest {
         assertThat(notExistCustomer.getCustomerId()).isNull();
     }
 
+    @Test
+    void testReadNotFoundException() {
+        //Optional orElseGet(Supplier<? extends X> supplier)
+        // <X extends Throwable>
+        //함수형인터페이스 Supplier 추상메서드 X get()
+
+        Customer existCustomer = customerRepository.findByCustomerId("B001")
+                .orElseThrow(() -> new RuntimeException("Customer Not Found"));
+        assertThat(existCustomer.getCustomerId()).isNotNull();
+    }
+
 }
