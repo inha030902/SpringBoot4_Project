@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
 
 import java.util.Optional;
 
@@ -19,6 +20,8 @@ class CustomerRepositoryTest {
     //1.Customer 등록
     @Test
     @Transactional
+    // 등록한 데이터를 반드시 확인하고 싶으니 Rollback 처리를 하지 마세요
+    @Rollback(value = false)
     void testInsert() {
         //Given-When-Then
         //Given (준비단계)
