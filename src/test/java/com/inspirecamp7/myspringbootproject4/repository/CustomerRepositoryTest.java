@@ -36,6 +36,8 @@ class CustomerRepositoryTest {
         assertThat(addedCustomer.getCustomerName()).isEqualTo("스프링AB");
     }
 
+    //Customer 수정
+
 
     //2.Customer 조회 ( 값이 일치하는 Customer 존재하는 경우 )
     @Test
