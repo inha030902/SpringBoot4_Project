@@ -38,6 +38,7 @@ class CustomerRepositoryTest {
 
     //Customer 수정
     @Test
+    @Transactional
     void testUpdate(){
         Customer customer = customerRepository.findByCustomerId("B001")
                 .orElseGet(() -> new Customer());
