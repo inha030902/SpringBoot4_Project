@@ -48,7 +48,8 @@ class CustomerRepositoryTest {
     @Test
     void testReadNotFound() {
         Customer customer = customerRepository.findByCustomerId("B001")//Optional<Customer>
-                .orElseGet(() -> new Customer();
+                .orElseGet(() -> new Customer());
+        assertThat(customer).isNotNull();
     }
 
 }
