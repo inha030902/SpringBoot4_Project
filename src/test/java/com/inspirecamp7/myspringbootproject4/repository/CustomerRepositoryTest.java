@@ -36,8 +36,10 @@ class CustomerRepositoryTest {
         assertThat(addedCustomer.getCustomerName()).isEqualTo("스프링AB");
     }
 
+
     //2.Customer 조회 ( 값이 일치하는 Customer 존재하는 경우 )
     @Test
+    @Transactional( readOnly = true )
     void testRead() {
         Optional<Customer> optionalCustomer = customerRepository.findByCustomerId("B001");
         //Optional이 담고 있는 Customer가 값을 가지고 있으면?
