@@ -39,6 +39,7 @@ class CustomerRepositoryTest {
     //Customer 수정
     @Test
     @Transactional
+    @Rollback(value = false)
     void testUpdate(){
         Customer customer = customerRepository.findByCustomerId("AB001")
                 .orElseGet(() -> new Customer());
