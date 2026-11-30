@@ -52,4 +52,10 @@ public class UserRestController {
         //           .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
     }
 
+    @GetMapping("/{email}")
+    public UserEntity getUserByEmail()(@PathVariable String email){
+        UserRepository user = userRepository.findByEmail(email);
+                .orElseThrow( () -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        return user;
+    }
 }
