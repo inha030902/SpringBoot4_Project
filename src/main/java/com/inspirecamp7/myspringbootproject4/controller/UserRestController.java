@@ -28,6 +28,8 @@ public class UserRestController {
 
     @GetMapping
     public List<UserEntity> getUsers(){
-        
+//        List<UserEntity> userEntityList = userRepository.findAll();
+//        return userEntityList;
+        return userRepository.findAll();
     }
 }
