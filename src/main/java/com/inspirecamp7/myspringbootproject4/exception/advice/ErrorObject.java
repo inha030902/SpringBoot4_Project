@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-//Response Error 정보를 JSON 형태로 전달하기 위한 객체
+//Response Error 정보를 JSON 형태로 전달하기 위한 객체  
 @Data
 public class ErrorObject {
     private Integer statusCode;
