@@ -1,12 +1,14 @@
 package com.inspirecamp7.myspringbootproject4.controller;
 
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
+import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.apache.catalina.User;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/users")
@@ -39,8 +41,15 @@ public class UserRestController {
     //Id(PK)로 User 조회
     @GetMapping("/{id}")
     public UserEntity getUserById(@PathVariable Long id){
-        
-    }
+        Optional<UserEntity> optionalUser = userRepository.findById(id);
+        //orElseThrow(Supplier) T get() : () -> X
+        // X extends Throwable
+        UserEntity user = optionalUser.orElseThrow(
+                () -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        return user;
 
+        //return userRepository.findById(id)
+        //           .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+    }
 
 }
