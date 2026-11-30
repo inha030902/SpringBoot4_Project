@@ -76,6 +76,8 @@ public class UserRestController {
                 .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
         userRepository.delete(user);
         //return ResponseEntity.ok(user);
-        return ResponseEntity.ok().build();
+
+        //return ResponseEntity.ok().build();
+        return ResponseEntity.ok("ID = " + id + "User가 삭제 되었습니다.");
     }
 }
