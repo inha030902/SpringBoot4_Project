@@ -3,6 +3,7 @@ package com.inspirecamp7.myspringbootproject4.repository;
 import com.inspirecamp7.myspringbootproject4.entity.Customer;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+//@DataJpaTest
 //@Transactional
 class CustomerRepositoryTest {
     @Autowired
@@ -21,7 +23,7 @@ class CustomerRepositoryTest {
     //1.Customer 등록
     @Test
     @Transactional
-    // 등록한 데이터를 반드시 확인하고 싶으니 Rollback 처리를 하지 마세요
+    //등록한 데이터를 반드시 확인하고 싶으니 Rollback 처리를 하지 마세요
     @Rollback(value = false)
     void testInsert() {
         //Given-When-Then
@@ -48,7 +50,7 @@ class CustomerRepositoryTest {
     @Test
     @Transactional
     @Rollback(value = false)
-    void testUpdate(){
+    void testUpdate() {
         Customer customer = customerRepository.findByCustomerId("AB001")
                 .orElseGet(() -> new Customer());
         customer.setCustomerName("SpringABC");
@@ -56,10 +58,10 @@ class CustomerRepositoryTest {
         //assertThat(updatedCustomer.getCustomerName()).isEqualTo("SpringB");
         assertThat(customer.getCustomerName()).isEqualTo("SpringABC");
     }
-
+    
     //2.Customer 조회 ( 값이 일치하는 Customer 존재하는 경우 )
     @Test
-    @Transactional( readOnly = true )
+    @Transactional(readOnly = true)
     void testRead() {
         Optional<Customer> optionalCustomer = customerRepository.findByCustomerId("B001");
         //Optional이 담고 있는 Customer가 값을 가지고 있으면?
