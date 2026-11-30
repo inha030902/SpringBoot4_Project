@@ -60,9 +60,11 @@ public class UserRestController {
 
 
     @PatchMapping("/{email}/")
-    public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity user){
+    public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity userDetail){
         UserEntity userByEmail = userRepository.findByEmail(email)
                 .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
-
+        //setter method 호출
+        userByEmail.setName(userDetail.getName());
+        return userRepository.save(userByEmail);
     }
 }
