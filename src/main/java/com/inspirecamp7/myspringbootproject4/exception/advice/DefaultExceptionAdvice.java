@@ -15,7 +15,7 @@ import java.util.Map;
 @RestControllerAdvice
 @Slf4j
 public class DefaultExceptionAdvice {
-
+    //ResponseEntity = status code + header + body
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorObject> handleResourceNotFoundException(BusinessException ex) {
         ErrorObject errorObject = new ErrorObject();
