@@ -35,5 +35,11 @@ public class UserRestController {
         return userRepository.findAll();
     }
 
+    //Id(PK)로 User 조회
+    @GetMapping("/{id}")
+    public UserEntity getUserById(@PathVariable Long id){
+        
+    }
+
 
 }
