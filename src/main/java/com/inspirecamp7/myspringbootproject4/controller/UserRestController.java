@@ -19,6 +19,7 @@ public class UserRestController {
 //        this.userRepository = userRepository;
 //    }
 
+    //User 등록
     @PostMapping
     public UserEntity create(@RequestBody UserEntity user){
 //        UserEntity savedUser = userRepository.save(user);
@@ -26,10 +27,13 @@ public class UserRestController {
         return userRepository.save(user);
     }
 
+    //User 목록조회
     @GetMapping
     public List<UserEntity> getUsers(){
 //        List<UserEntity> userEntityList = userRepository.findAll();
 //        return userEntityList;
         return userRepository.findAll();
     }
+
+
 }
