@@ -33,6 +33,20 @@ public class StudentService {
         //Entity => Response DTO 변환
         return StudentDTO.Response.fromEntity(savedStudent);
     }
+    //Id로 1명의 학생조회
+    public StudentDTO.Response getStudentById(Long id) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                        "Student", "id", id));
+        return StudentDTO.Response.fromEntity(student);
+    }
+    //StudentNumber(학번)으로 1명의 학생조회
+    public StudentDTO.Response getStudentByStudentNumber(String studentNumber) {
+        Student student = studentRepository.findByStudentNumber(studentNumber)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                        "Student", "student number", studentNumber));
+        return StudentDTO.Response.fromEntity(student);
+    }
 
 
 }
