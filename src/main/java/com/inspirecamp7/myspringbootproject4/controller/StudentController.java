@@ -16,6 +16,6 @@ public class StudentController {
 
     @PostMapping
     public ResponseEntity<StudentDTO.Response> createStudent() {
-        
+
     }
 }
