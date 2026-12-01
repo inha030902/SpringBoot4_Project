@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.controller.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,7 +15,7 @@ public class StudentDTO {
     @AllArgsConstructor
     @Builder
     public static class Request {
-        @NotBlank(message = "Student name is required")
+        @NotEmpty(message = "Student name is required")
         @Size(max = 100, message = "Student name cannot exceed 100 characters")
         private String name;
 
