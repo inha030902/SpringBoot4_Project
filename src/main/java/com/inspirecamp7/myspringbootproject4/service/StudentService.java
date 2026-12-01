@@ -90,13 +90,10 @@ public class StudentService {
                     request.getStudentNumber());
         }
 
-        // Update student basic info
+        // Setter Method를 호출하면 Dirty Checking을 해서 Update SQL이 실행됨
         student.setName(request.getName());
         student.setStudentNumber(request.getStudentNumber());
 
-        // Save and return updated student
-//        Student updatedStudent = studentRepository.save(student);
-//        return StudentDTO.Response.fromEntity(updatedStudent);
         return StudentDTO.Response.fromEntity(student);
     }
 
