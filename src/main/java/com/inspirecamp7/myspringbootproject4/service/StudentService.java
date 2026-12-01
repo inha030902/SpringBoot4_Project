@@ -10,6 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 @Service
 @Transactional(readOnly = true)
 @RequiredArgsConstructor
@@ -44,8 +47,15 @@ public class StudentService {
     public StudentDTO.Response getStudentByStudentNumber(String studentNumber) {
         Student student = studentRepository.findByStudentNumber(studentNumber)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
-                        "Student", "student number", studentNumber));
+                        "Student", "Student Number", studentNumber));
         return StudentDTO.Response.fromEntity(student);
+    }
+    //Student 목록 조회
+    public List<StudentDTO.Response> getAllStudents() {
+        //List<Student> => Stream<Student> => Stream<StudentDTO.Response> => List<StudentDTO.Response>
+        List<Student> studentList = studentRepository.findAll();
+        Stream<Student> studentStream = studentList.stream();
+
     }
 
 
