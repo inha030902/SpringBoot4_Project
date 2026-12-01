@@ -97,5 +97,13 @@ public class StudentService {
         return StudentDTO.Response.fromEntity(student);
     }
 
+    @Transactional
+    public void deleteStudent(Long id) {
+        if (!studentRepository.existsById(id)) {
+            throw new BusinessException(ErrorCode.RESOURCE_NOT_FOUND,
+                    "Student", "id", id);
+        }
+        studentRepository.deleteById(id);
+    }
 
 }
