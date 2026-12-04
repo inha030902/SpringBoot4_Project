@@ -76,9 +76,9 @@ public class UserRestController {
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
         UserEntity user = getOrElseThrow(userRepository.findById(id));
         userRepository.delete(user);
-        //return ResponseEntity.ok(user);
+        //userRepository.deleteById(id);
 
-        //return ResponseEntity.ok().build();
-        return ResponseEntity.ok("ID = " + id + "User가 삭제 되었습니다.");
+        //return ResponseEntity.ok(user);
+        return ResponseEntity.ok("Id = " + id + " User가 삭제 되었습니다.");
     }
 }
