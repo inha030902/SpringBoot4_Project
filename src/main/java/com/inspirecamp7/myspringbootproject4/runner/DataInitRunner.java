@@ -1,6 +1,8 @@
 package com.inspirecamp7.myspringbootproject4.runner;
+import com.inspirecamp7.myspringbootproject4.entity.Department;
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import com.inspirecamp7.myspringbootproject4.entity.StudentDetail;
+import com.inspirecamp7.myspringbootproject4.repository.DepartmentRepository;
 import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,16 +21,57 @@ import java.util.List;
 public class DataInitRunner implements CommandLineRunner {
 
     private final StudentRepository studentRepository;
+    private final DepartmentRepository departmentRepository;
 
     @Override
     @Transactional
     public void run(String... args) throws Exception {
         log.info("Starting data initialization...");
 
+        // Check if data already exists
+        if (departmentRepository.count() > 0) {
+            log.info("Data already exists, skipping initialization");
+            return;
+        }
+
+        // Create departments
+        List<Department> departments = createDepartments();
+
         // Create students
         createStudents();
 
         log.info("Data initialization completed successfully");
+    }
+
+    private List<Department> createDepartments() {
+        log.info("Creating departments...");
+
+        Department computerScience = Department.builder()
+                .name("Computer Science")
+                .code("CS")
+                .build();
+
+        Department electricalEngineering = Department.builder()
+                .name("Electrical Engineering")
+                .code("EE")
+                .build();
+
+        Department mechanicalEngineering = Department.builder()
+                .name("Mechanical Engineering")
+                .code("ME")
+                .build();
+
+        Department businessAdministration = Department.builder()
+                .name("Business Administration")
+                .code("BA")
+                .build();
+
+        List<Department> departments = departmentRepository.saveAll(
+                List.of(computerScience, electricalEngineering, mechanicalEngineering, businessAdministration)
+        );
+
+        log.info("Created {} departments", departments.size());
+        return departments;
     }
 
     private void createStudents() {
@@ -80,20 +123,21 @@ public class DataInitRunner implements CommandLineRunner {
                 LocalDate.of(1998, 9, 10)
         );
 
+
         //email과 phonenumber 만 가진 StuentDetail 객체생성하기
-        StudentDetail detail8 = StudentDetail.builder()
-                .phoneNumber("010-6789-0789")
-                .email("helen@example.com")
-                .build();
+//        StudentDetail detail8 = StudentDetail.builder()
+//                .phoneNumber("010-6789-0789")
+//                .email("helen@example.com")
+//                .build();
 
         // Student without detail (Computer Science)
         Student student8 = Student.builder()
                 .name("Helen Lee")
                 .studentNumber("CS003")
-                .studentDetail(detail8)
+                //.studentDetail(detail8)
                 .build();
 
-        detail8.setStudent(student8);
+        //detail8.setStudent(student8);
 
         List<Student> students = studentRepository.saveAll(
                 List.of(student1, student2, student3, student4, student5, student6, student7, student8)
